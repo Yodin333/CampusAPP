@@ -2,6 +2,12 @@
 
 Offline-first student productivity & focus app built with Java, Material Design 3, Room (SQLite), ViewModel/LiveData, WorkManager, and App Widgets.
 
+## Download (Android)
+[![Download CampusDesk APK](https://img.shields.io/badge/Download-CampusDesk%20APK-2ea44f?style=for-the-badge&logo=android)](https://github.com/Yodin333/CampusAPP/releases/latest/download/CampusDesk.apk)
+
+- Direct download: [CampusDesk.apk](https://github.com/Yodin333/CampusAPP/releases/latest/download/CampusDesk.apk) (Android 7.0+ / API 24–36)
+- To install: open the downloaded `.apk` on your Android phone and allow **Install unknown apps** when prompted.
+
 ## Features
 - **Dashboard:** Pinned Goal & Reality Check anchor card, live task & spending stats, 6-month spending chart, built-in **Pomodoro Focus Timer**, and interactive **Fate Wheel**.
 - **StudyBoard:** Tasks with subject, priority, due dates, daily repeating habits (auto-reset daily, Nepal UTC+5:45 safe), search, status filters, and Undo delete.
