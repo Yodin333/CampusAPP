@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Grants temporary read permission to cache/backups/ when sharing a JSON backup file -->
+<paths>
+    <cache-path
+        name="backups"
+        path="backups/" />
+</paths>

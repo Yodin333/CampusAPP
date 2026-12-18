@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CampusDesk</string>
+
+    <!-- Bottom Navigation Labels -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_study">Study</string>
+    <string name="nav_notes">Notes</string>
+    <string name="nav_expenses">Expenses</string>
+
+    <!-- Top Bar & Shortcuts -->
+    <string name="action_reality_check">Reality Check</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_fate_wheel">Fate Wheel</string>
+    <string name="action_pomodoro">Focus Timer</string>
+    <string name="action_future_self">Future Self</string>
+    <string name="action_customize_dashboard">Customize Dashboard</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="cd_add_task">Add new study task</string>
+    <string name="cd_add_expense">Add new expense</string>
+    <string name="cd_add_note">Add folder or note</string>
+    <string name="cd_shuffle_quote">Show another reality check reminder</string>
+    <string name="cd_spin_wheel">Spin the Fate Wheel to choose an option</string>
+    <string name="cd_monthly_chart">Spending bar chart</string>
+    <string name="cd_reorder_handle">Drag to reorder widget</string>
+
+    <!-- Widget & Notifications -->
+    <string name="widget_description">Shows your pinned goal, reality reminder, and live task count.</string>
+    <string name="shield_channel_name">Doomscroll Focus Shield</string>
+    <string name="reminder_channel_name">Reality Check Reminders</string>
+    <string name="tasks_channel_name">Study &amp; Task Reminders</string>
+    <string name="pomodoro_channel_name">Focus Timer Alerts</string>
+    <string name="notes_channel_name">Note Reminders</string>
+
+    <!-- Common Actions -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="undo">Undo</string>
+    <string name="edit">Edit</string>
+    <string name="restore">Restore</string>
+    <string name="close">Close</string>
+</resources>

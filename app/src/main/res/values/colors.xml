@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Teal Brand Palette (Light Mode) -->
+    <color name="md_theme_primary">#0F766E</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#CCFBF1</color>
+    <color name="md_theme_onPrimaryContainer">#042F2E</color>
+
+    <!-- Secondary Slate-Indigo -->
+    <color name="md_theme_secondary">#334155</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#E2E8F0</color>
+    <color name="md_theme_onSecondaryContainer">#0F172A</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="md_theme_background">#F8FAFC</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_surfaceVariant">#F1F5F9</color>
+    <color name="md_theme_onSurface">#0F172A</color>
+    <color name="md_theme_onSurfaceVariant">#475569</color>
+    <color name="md_theme_outline">#CBD5E1</color>
+
+    <!-- Custom Accent Options (Light) -->
+    <color name="accent_indigo_primary">#4338CA</color>
+    <color name="accent_indigo_container">#E0E7FF</color>
+    <color name="accent_indigo_onContainer">#1E1B4B</color>
+
+    <color name="accent_amber_primary">#B45309</color>
+    <color name="accent_amber_container">#FEF3C7</color>
+    <color name="accent_amber_onContainer">#451A03</color>
+
+    <color name="accent_rose_primary">#BE123C</color>
+    <color name="accent_rose_container">#FFE4E6</color>
+    <color name="accent_rose_onContainer">#4C0519</color>
+
+    <color name="accent_emerald_primary">#047857</color>
+    <color name="accent_emerald_container">#D1FAE5</color>
+    <color name="accent_emerald_onContainer">#022C22</color>
+
+    <!-- Semantic Status & Priority Colors -->
+    <color name="status_success">#16A34A</color>
+    <color name="status_warning">#D97706</color>
+    <color name="status_danger">#DC2626</color>
+    <color name="priority_low">#16A34A</color>
+    <color name="priority_medium">#D97706</color>
+    <color name="priority_high">#DC2626</color>
+
+    <!-- Reality Anchor Card -->
+    <color name="anchor_card_bg">#0F172A</color>
+    <color name="anchor_card_text">#F8FAFC</color>
+    <color name="anchor_card_accent">#2DD4BF</color>
+
+    <!-- Highlight color for rich text -->
+    <color name="highlight_yellow">#FEF08A</color>
+
+    <!-- Expense Category Bar Colors -->
+    <color name="cat_food">#F97316</color>
+    <color name="cat_transport">#3B82F6</color>
+    <color name="cat_bills">#8B5CF6</color>
+    <color name="cat_books">#0D9488</color>
+    <color name="cat_fun">#EC4899</color>
+    <color name="cat_health">#10B981</color>
+    <color name="cat_other">#64748B</color>
+</resources>

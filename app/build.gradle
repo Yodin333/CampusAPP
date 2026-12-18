@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.campusdesk.app'
+    // Target latest stable Android 16 (API 36) while supporting Android 7.0+ (API 24)
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.campusdesk.app"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            // Keeps APK simple to debug and avoids accidentally stripping Gson JSON fields
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        // Core library desugaring lets us safely use java.time.LocalDate (Nepal UTC+5:45 safe)
+        // even on older Android 7.0/7.1 phones (API 24-25) that normally lack java.time
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    // Java 8+ java.time API backport for API 24-25
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+
+    // Core UI & Material Design 3 components (all free, offline)
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // MVVM: ViewModel and LiveData so UI survives screen rotation cleanly
+    implementation 'androidx.lifecycle:lifecycle-viewmodel:2.8.7'
+    implementation 'androidx.lifecycle:lifecycle-livedata:2.8.7'
+
+    // Room (SQLite) 2.8.0: Latest Room 2.x supporting pure Java annotationProcessor
+    def room_version = "2.8.0"
+    implementation "androidx.room:room-runtime:$room_version"
+    annotationProcessor "androidx.room:room-compiler:$room_version"
+
+    // WorkManager: Reliable offline periodic Heads-Up Reality Check notifications
+    implementation 'androidx.work:work-runtime:2.11.2'
+
+    // Gson: Clean, reliable JSON serialization for Backups and Checklist items
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
