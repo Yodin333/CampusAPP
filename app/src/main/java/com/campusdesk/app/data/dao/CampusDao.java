@@ -190,6 +190,18 @@ public interface CampusDao {
     @Query("SELECT * FROM wheel_items ORDER BY sortOrder ASC, id ASC")
     List<WheelItemEntity> getAllWheelItemsSync();
 
+    @Query("SELECT * FROM wheel_items WHERE taskId = :taskId AND wheelId = :wheelId LIMIT 1")
+    WheelItemEntity getWheelItemForTaskInWheelSync(long taskId, long wheelId);
+
+    @Query("UPDATE wheel_items SET label = :label WHERE taskId = :taskId")
+    void updateWheelItemLabelsForTask(long taskId, String label);
+
+    @Query("DELETE FROM wheel_items WHERE taskId = :taskId")
+    void deleteWheelItemsByTask(long taskId);
+
+    @Query("SELECT COUNT(*) FROM wheel_items WHERE wheelId = :wheelId")
+    int countWheelItemsForWheel(long wheelId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insertWheelItem(WheelItemEntity item);
 

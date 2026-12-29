@@ -12,6 +12,7 @@ import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,9 +24,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.campusdesk.app.R;
 import com.campusdesk.app.data.entity.SubjectEntity;
 import com.campusdesk.app.data.entity.TaskEntity;
+import com.campusdesk.app.data.entity.WheelEntity;
+import com.campusdesk.app.data.entity.WheelItemEntity;
 import com.campusdesk.app.shield.NotificationHelper;
 import com.campusdesk.app.ui.common.CampusDialogs;
 import com.campusdesk.app.util.DateUtils;
+import com.campusdesk.app.util.PrefsManager;
 import com.campusdesk.app.viewmodel.CampusViewModel;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -36,8 +40,10 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
  * StudyBoard: task management, time-blocking, daily agenda, habits, subjects, and reminders.
@@ -45,6 +51,7 @@ import java.util.Locale;
 public class StudyFragment extends Fragment implements TaskAdapter.TaskActionListener {
 
     private CampusViewModel viewModel;
+    private PrefsManager prefs;
     private TaskAdapter adapter;
     private TextView tvEmpty;
     private Spinner spSubjectFilter, spSort;
@@ -53,6 +60,9 @@ public class StudyFragment extends Fragment implements TaskAdapter.TaskActionLis
 
     private List<TaskEntity> allTasks = new ArrayList<>();
     private List<SubjectEntity> allSubjects = new ArrayList<>();
+    private List<WheelEntity> allWheels = new ArrayList<>();
+    private List<WheelItemEntity> allWheelItems = new ArrayList<>();
+    private long activeWheelId = 1L;
     private final List<String> subjectFilterOptions = new ArrayList<>();
     private String selectedSubject = "All Subjects";
     private int sortIndex = 0;
@@ -67,6 +77,8 @@ public class StudyFragment extends Fragment implements TaskAdapter.TaskActionLis
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(CampusViewModel.class);
+        prefs = PrefsManager.getInstance(requireContext());
+        activeWheelId = prefs.getActiveWheelId();
 
         tvEmpty = view.findViewById(R.id.tv_study_empty);
         etSearch = view.findViewById(R.id.et_study_search);
@@ -122,6 +134,73 @@ public class StudyFragment extends Fragment implements TaskAdapter.TaskActionLis
         viewModel.observeSubjects().observe(getViewLifecycleOwner(), list -> {
             allSubjects = list != null ? list : new ArrayList<>();
             refreshSubjectSpinner();
+        });
+        viewModel.observeWheels().observe(getViewLifecycleOwner(), list -> {
+            allWheels = list != null ? list : new ArrayList<>();
+            resolveActiveWheel();
+            refreshWheelState();
+        });
+        viewModel.observeWheelItems().observe(getViewLifecycleOwner(), list -> {
+            allWheelItems = list != null ? list : new ArrayList<>();
+            refreshWheelState();
+        });
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (prefs != null && adapter != null) {
+            activeWheelId = prefs.getActiveWheelId();
+            resolveActiveWheel();
+            refreshWheelState();
+        }
+    }
+
+    private void resolveActiveWheel() {
+        if (allWheels.isEmpty()) return;
+        for (WheelEntity w : allWheels) {
+            if (w.id == activeWheelId) return;
+        }
+        activeWheelId = allWheels.get(0).id;
+        prefs.setActiveWheelId(activeWheelId);
+    }
+
+    @Nullable
+    private WheelEntity findActiveWheel() {
+        for (WheelEntity w : allWheels) {
+            if (w.id == activeWheelId) return w;
+        }
+        return null;
+    }
+
+    private void refreshWheelState() {
+        if (adapter == null) return;
+        Set<Long> pushedIds = new HashSet<>();
+        for (WheelItemEntity item : allWheelItems) {
+            if (item.wheelId == activeWheelId && item.taskId != -1L) {
+                pushedIds.add(item.taskId);
+            }
+        }
+        adapter.setPushedTaskIds(pushedIds);
+    }
+
+    @Override
+    public void onPushToWheel(TaskEntity task) {
+        if (task.completed) {
+            Toast.makeText(requireContext(), "Reopen the task before pushing it to the wheel.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        WheelEntity active = findActiveWheel();
+        if (active == null) {
+            Toast.makeText(requireContext(), "No Fate Wheel available yet.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        viewModel.getRepository().toggleTaskInWheel(task, active.id, pushed -> {
+            if (!isAdded()) return;
+            String message = pushed
+                    ? "Pushed to " + active.name
+                    : "Removed from " + active.name;
+            Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show();
         });
     }
 

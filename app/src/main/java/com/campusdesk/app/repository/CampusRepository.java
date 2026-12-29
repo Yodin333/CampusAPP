@@ -83,6 +83,10 @@ public class CampusRepository {
             task.updatedAt = now;
             long id = dao.insertTask(task);
             task.id = id;
+            // Keep any Fate Wheel option pushed from this task in sync with its title.
+            if (task.title != null) {
+                dao.updateWheelItemLabelsForTask(id, task.title);
+            }
             if (callback != null) mainHandler.post(() -> callback.onResult(id));
         });
     }
@@ -104,11 +108,18 @@ public class CampusRepository {
                 }
             }
             dao.updateTask(task);
+            if (task.completed) {
+                // Completed tasks should not stay on any Fate Wheel.
+                dao.deleteWheelItemsByTask(task.id);
+            }
         });
     }
 
     public void deleteTask(TaskEntity task) {
-        CampusDatabase.IO_EXECUTOR.execute(() -> dao.deleteTask(task));
+        CampusDatabase.IO_EXECUTOR.execute(() -> {
+            dao.deleteTask(task);
+            dao.deleteWheelItemsByTask(task.id);
+        });
     }
 
     /**
@@ -297,6 +308,31 @@ public class CampusRepository {
 
     public void deleteWheelItem(WheelItemEntity item) {
         CampusDatabase.IO_EXECUTOR.execute(() -> dao.deleteWheelItem(item));
+    }
+
+    private static final String[] WHEEL_PALETTE = {
+            "#0F766E", "#3B82F6", "#F97316", "#10B981", "#8B5CF6", "#EC4899", "#DC2626", "#D97706"
+    };
+
+    /**
+     * Pushes an open StudyBoard task into the selected wheel, or removes it if already there.
+     * Callback receives true when the task was pushed, false when it was removed.
+     */
+    public void toggleTaskInWheel(TaskEntity task, long wheelId, Callback<Boolean> callback) {
+        CampusDatabase.IO_EXECUTOR.execute(() -> {
+            WheelItemEntity existing = dao.getWheelItemForTaskInWheelSync(task.id, wheelId);
+            boolean pushed;
+            if (existing != null) {
+                dao.deleteWheelItem(existing);
+                pushed = false;
+            } else {
+                int order = dao.countWheelItemsForWheel(wheelId);
+                String color = WHEEL_PALETTE[order % WHEEL_PALETTE.length];
+                dao.insertWheelItem(new WheelItemEntity(wheelId, task.title, color, 1f, order, task.id));
+                pushed = true;
+            }
+            if (callback != null) mainHandler.post(() -> callback.onResult(pushed));
+        });
     }
 
     public void resetWheelToDefaultItems(long wheelId) {

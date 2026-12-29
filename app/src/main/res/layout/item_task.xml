@@ -60,6 +60,15 @@
             android:textStyle="bold" />
 
         <ImageButton
+            android:id="@+id/btn_task_wheel"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/cd_push_task_wheel"
+            android:src="@drawable/ic_wheel"
+            app:tint="?attr/colorOnSurfaceVariant" />
+
+        <ImageButton
             android:id="@+id/btn_task_delete"
             android:layout_width="40dp"
             android:layout_height="40dp"

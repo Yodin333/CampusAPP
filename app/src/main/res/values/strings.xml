@@ -22,6 +22,8 @@
     <string name="cd_add_note">Add folder or note</string>
     <string name="cd_shuffle_quote">Show another reality check reminder</string>
     <string name="cd_spin_wheel">Spin the Fate Wheel to choose an option</string>
+    <string name="cd_push_task_wheel">Push task to Fate Wheel</string>
+    <string name="cd_remove_task_wheel">Remove task from Fate Wheel</string>
     <string name="cd_monthly_chart">Spending bar chart</string>
     <string name="cd_reorder_handle">Drag to reorder widget</string>
 

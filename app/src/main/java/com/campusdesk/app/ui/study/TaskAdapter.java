@@ -1,5 +1,6 @@
 package com.campusdesk.app.ui.study;
 
+import android.content.res.ColorStateList;
 import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -19,7 +20,9 @@ import com.campusdesk.app.data.entity.TaskEntity;
 import com.campusdesk.app.util.DateUtils;
 
 import java.time.ZoneId;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 
 public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
 
@@ -27,9 +30,11 @@ public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
         void onToggleComplete(TaskEntity task);
         void onTaskClick(TaskEntity task);
         void onDeleteTask(TaskEntity task);
+        void onPushToWheel(TaskEntity task);
     }
 
     private final TaskActionListener listener;
+    private final Set<Long> pushedTaskIds = new HashSet<>();
     private ZoneId zone;
 
     public TaskAdapter(TaskActionListener listener, ZoneId zone) {
@@ -40,6 +45,12 @@ public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
 
     public void setZone(ZoneId zone) {
         this.zone = zone;
+    }
+
+    public void setPushedTaskIds(Set<Long> ids) {
+        pushedTaskIds.clear();
+        if (ids != null) pushedTaskIds.addAll(ids);
+        notifyDataSetChanged();
     }
 
     private static final DiffUtil.ItemCallback<TaskEntity> DIFF = new DiffUtil.ItemCallback<TaskEntity>() {
@@ -120,6 +131,16 @@ public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
                 t.priority == 2 ? R.color.priority_high : (t.priority == 1 ? R.color.priority_medium : R.color.priority_low));
         h.tvPriority.setTextColor(pColor);
 
+        boolean pushed = pushedTaskIds.contains(t.id);
+        h.btnWheel.setContentDescription(h.itemView.getContext().getString(
+                pushed ? R.string.cd_remove_task_wheel : R.string.cd_push_task_wheel));
+        h.btnWheel.setEnabled(!t.completed);
+        h.btnWheel.setAlpha(t.completed ? 0.35f : 1.0f);
+        h.btnWheel.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(
+                h.itemView.getContext(),
+                pushed ? R.color.md_theme_primary : R.color.md_theme_onSurfaceVariant)));
+        h.btnWheel.setOnClickListener(v -> listener.onPushToWheel(t));
+
         h.itemView.setOnClickListener(v -> listener.onTaskClick(t));
         h.btnDelete.setOnClickListener(v -> listener.onDeleteTask(t));
     }
@@ -127,7 +148,7 @@ public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
     static class Holder extends RecyclerView.ViewHolder {
         final CheckBox cb;
         final TextView tvTitle, tvMeta, tvDesc, tvPriority;
-        final ImageButton btnDelete;
+        final ImageButton btnWheel, btnDelete;
 
         Holder(@NonNull View itemView) {
             super(itemView);
@@ -136,6 +157,7 @@ public class TaskAdapter extends ListAdapter<TaskEntity, TaskAdapter.Holder> {
             tvMeta = itemView.findViewById(R.id.tv_task_meta);
             tvDesc = itemView.findViewById(R.id.tv_task_desc);
             tvPriority = itemView.findViewById(R.id.tv_task_priority_badge);
+            btnWheel = itemView.findViewById(R.id.btn_task_wheel);
             btnDelete = itemView.findViewById(R.id.btn_task_delete);
         }
     }

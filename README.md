@@ -10,7 +10,7 @@ Offline-first student productivity & focus app built with Java, Material Design 
 
 ## Features
 - **Dashboard:** Pinned Goal & Reality Check anchor card, live task & spending stats, 6-month spending chart, built-in **Pomodoro Focus Timer**, and interactive **Fate Wheel**.
-- **StudyBoard:** Tasks with subject, priority, due dates, daily repeating habits (auto-reset daily, Nepal UTC+5:45 safe), search, status filters, and Undo delete.
+- **StudyBoard:** Tasks with subject, priority, due dates, daily repeating habits (auto-reset daily, Nepal UTC+5:45 safe), search, status filters, Undo delete, and one-tap **Push to Fate Wheel** to add/remove a task from the active wheel.
 - **Notes & Checklists:** Folder organization, plain text notes, interactive checklists, and live search.
 - **Expense Tracker:** Monthly navigation, budget progress bar, 6-month bar chart, category filtering, and category totals.
 - **Doomscroll Focus Shield & Reality Checks:** Optional foreground service detecting chosen distraction apps with an overlay or full-screen Reality Check, periodic WorkManager reminders, and a Home Screen Reality Widget.

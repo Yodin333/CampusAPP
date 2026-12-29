@@ -45,7 +45,7 @@ import java.util.concurrent.Executors;
                 FocusSessionEntity.class,
                 NotificationHistoryEntity.class
         },
-        version = 1,
+        version = 2,
         exportSchema = false
 )
 public abstract class CampusDatabase extends RoomDatabase {
@@ -55,12 +55,12 @@ public abstract class CampusDatabase extends RoomDatabase {
     public static final ExecutorService IO_EXECUTOR = Executors.newFixedThreadPool(4);
 
     /**
-     * Explicit migration scaffold ready for future schema increments without data loss.
+     * Adds task linkage to Fate Wheel options without losing existing wheels or items.
      */
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {
-            // Reserved for non-destructive schema evolution in v2.
+            db.execSQL("ALTER TABLE wheel_items ADD COLUMN taskId INTEGER NOT NULL DEFAULT -1");
         }
     };
 

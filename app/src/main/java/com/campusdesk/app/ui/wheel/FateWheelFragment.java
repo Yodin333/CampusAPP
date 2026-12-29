@@ -321,7 +321,8 @@ public class FateWheelFragment extends Fragment {
         public void onBindViewHolder(@NonNull Holder h, int position) {
             WheelItemEntity item = activeItems.get(position);
             h.tvLabel.setText(item.label);
-            h.tvWeight.setText(String.format(Locale.ENGLISH, "Weight: %.1f", item.weight));
+            h.tvWeight.setText(String.format(Locale.ENGLISH, "Weight: %.1f", item.weight)
+                    + (item.taskId != -1L ? " • From Study Task" : ""));
             try {
                 h.colorBox.setBackgroundColor(Color.parseColor(item.colorHex));
             } catch (Exception e) {
